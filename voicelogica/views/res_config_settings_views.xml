@@ -12,10 +12,6 @@
                             <label for="voicelogica_api_key" string="API key" class="col-lg-3 o_light_label"/>
                             <field name="voicelogica_api_key" password="True" class="col-lg-8"/>
                         </div>
-                        <div class="row" groups="base.group_no_one">
-                            <label for="voicelogica_api_url" string="Server" class="col-lg-3 o_light_label"/>
-                            <field name="voicelogica_api_url" class="col-lg-8"/>
-                        </div>
                         <button name="action_voicelogica_test" type="object" string="Test connection" icon="oi-arrow-right" class="btn-link mt-2" invisible="not voicelogica_api_key"/>
                     </div>
                 </setting>

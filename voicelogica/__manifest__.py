@@ -1,8 +1,8 @@
 {
     "name": "Voice Logica AI Calls",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "category": "Productivity/VOIP",
-    "summary": "Click to call any phone number in Odoo with Voice Logica AI phone agents",
+    "summary": "Click to call from any phone field: your phone rings first, or a Voice Logica AI phone agent calls the customer and connects you",
     "description": """
 Click to call from Odoo with Voice Logica.
 
@@ -25,7 +25,7 @@ Voice Logica to place the call.
             "voicelogica/static/src/phone_field/*",
         ],
     },
-    "images": ["static/description/main_screenshot.png"],
+    "images": ["static/description/cover.png", "static/description/main_screenshot.png"],
     "installable": True,
     "application": False,
 }

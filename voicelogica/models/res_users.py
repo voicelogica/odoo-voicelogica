@@ -67,7 +67,7 @@ class ResUsers(models.Model):
     @api.model
     def voicelogica_click_to_call(self, number, res_model=False, res_id=False):
         """Called by the phone field's Voice Logica button. Places the call for the current user, the way
-        their Voice Logica profile says: their phones ring first, or an AI assistant calls and puts them through."""
+        their Voice Logica profile says: their phones (or Chrome extension) ring first, or an AI assistant calls and puts them through."""
         email = self.env.user.voicelogica_email or self.env.user.email or self.env.user.login
         payload = {"destinationNumber": number, "userEmail": (email or "").strip().lower()}
         if res_model and res_id:
@@ -76,6 +76,9 @@ class ResUsers(models.Model):
                 record.check_access("read")
                 payload["contactName"] = (record.display_name or "")[:120]
         result = self._voicelogica_request("POST", "/phones/calls/click-to-call", payload)
-        if result.get("method") == "ring_me":
+        method = result.get("method")
+        if method == "ring_me":
             return _("Your phone is ringing. Pick up to be connected to %s.", number)
+        if method == "browser":
+            return _("Your desk phone or the Voice Logica Chrome extension is ringing. Answer to be connected to %s.", number)
         return _("Your Voice Logica assistant is calling %s and will put them through to you.", number)

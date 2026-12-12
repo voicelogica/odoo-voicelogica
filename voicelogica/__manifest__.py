@@ -1,6 +1,6 @@
 {
     "name": "Voice Logica AI Calls",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.1.0",
     "category": "Productivity/VOIP",
     "summary": "Click to call from any phone field: your phone rings first, or a Voice Logica AI phone agent calls the customer and connects you",
     "description": """

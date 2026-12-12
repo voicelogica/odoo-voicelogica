@@ -6,13 +6,27 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@name='integration']" position="inside">
-                <setting string="Voice Logica" id="voicelogica_setting" help="Click to call any phone number with Voice Logica. Create the API key in Voice Logica under Team and access &gt; API Keys. When a user clicks the call button, the phone number, the record name and the user's email are sent to Voice Logica to place the call. Nothing is sent before a key is saved.">
+                <setting string="Voice Logica" id="voicelogica_setting" help="Click to call any phone number with Voice Logica. When a user clicks the call button, the phone number, the record name and the user's email are sent to Voice Logica to place the call. Nothing is sent before Voice Logica is connected.">
                     <div class="content-group mt-2">
-                        <div class="row">
-                            <label for="voicelogica_api_key" string="API key" class="col-lg-3 o_light_label"/>
-                            <field name="voicelogica_api_key" password="True" class="col-lg-8"/>
+                        <div invisible="voicelogica_api_key">
+                            <button name="action_voicelogica_connect" type="object" string="Connect to Voice Logica" icon="fa-plug" class="btn-primary"/>
+                            <div class="text-muted mt-2">You sign in to Voice Logica and approve. The connection can only place calls, and you can remove it any time in Voice Logica under Team and access &gt; API Keys.</div>
                         </div>
-                        <button name="action_voicelogica_test" type="object" string="Test connection" icon="oi-arrow-right" class="btn-link mt-2" invisible="not voicelogica_api_key"/>
+                        <div invisible="not voicelogica_api_key">
+                            <div invisible="not voicelogica_company_name">
+                                <i class="fa fa-check text-success me-1"/>Connected to <field name="voicelogica_company_name" class="fw-bold oe_inline"/>
+                            </div>
+                            <button name="action_voicelogica_test" type="object" string="Test connection" icon="oi-arrow-right" class="btn-link mt-2"/>
+                            <button name="action_voicelogica_disconnect" type="object" string="Disconnect" icon="fa-unlink" class="btn-link mt-2" confirm="Disconnect Voice Logica? Call buttons stop working until it is connected again."/>
+                        </div>
+                        <details class="mt-3">
+                            <summary class="text-muted">Use an API key instead</summary>
+                            <div class="row mt-2">
+                                <label for="voicelogica_api_key" string="API key" class="col-lg-3 o_light_label"/>
+                                <field name="voicelogica_api_key" password="True" class="col-lg-8"/>
+                            </div>
+                            <div class="text-muted">Create it in Voice Logica under Team and access &gt; API Keys, then save and press Test connection.</div>
+                        </details>
                     </div>
                 </setting>
             </xpath>

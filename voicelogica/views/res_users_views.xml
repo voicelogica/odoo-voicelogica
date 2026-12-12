@@ -5,7 +5,7 @@
         <field name="model">res.users</field>
         <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='other_preferences']" position="inside">
+            <xpath expr="//group[@name='preferences']//field[@name='email']" position="after">
                 <field name="voicelogica_email" readonly="0" placeholder="Same as your Odoo email"/>
             </xpath>
         </field>

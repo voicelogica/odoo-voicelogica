@@ -29,10 +29,9 @@ export class VoiceLogicaCallButton extends Component {
             ]);
             this.notification.add(message, { type: "success" });
         } catch (error) {
-            // A UserError (no key, phone not registered, ...) is already shown by the RPC error dialog.
-            if (!error?.data) {
-                this.notification.add(_t("The call could not be started."), { type: "danger" });
-            }
+            // Caught here, so Odoo shows no error dialog: show the server's reason (no key, phone not registered, ...).
+            const message = error?.data?.message || _t("The call could not be started.");
+            this.notification.add(message, { type: "danger" });
         }
     }
 }

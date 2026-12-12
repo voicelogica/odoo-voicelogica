@@ -1,16 +1,16 @@
 {
-    "name": "VoiceLogica AI Calls",
-    "version": "19.0.1.0.1",
+    "name": "Voice Logica AI Calls",
+    "version": "19.0.1.0.2",
     "category": "Productivity/VOIP",
-    "summary": "Click to call any phone number in Odoo with VoiceLogica AI phone agents",
+    "summary": "Click to call any phone number in Odoo with Voice Logica AI phone agents",
     "description": """
-Click to call from Odoo with VoiceLogica.
+Click to call from Odoo with Voice Logica.
 
-Requires a VoiceLogica account (external service). When a user clicks the call
+Requires a Voice Logica account (external service). When a user clicks the call
 button, the phone number, the record name and the user's email are sent to
-VoiceLogica to place the call.
+Voice Logica to place the call.
 """,
-    "author": "VoiceLogica",
+    "author": "Voice Logica",
     "website": "https://voicelogica.ai",
     "support": "support@voicelogica.ai",
     "license": "LGPL-3",

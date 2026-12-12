@@ -12,8 +12,8 @@ class ResUsers(models.Model):
     _inherit = "res.users"
 
     voicelogica_email = fields.Char(
-        string="VoiceLogica email",
-        help="The email you sign in to VoiceLogica with. Leave empty when it is the same as your Odoo email.",
+        string="Voice Logica email",
+        help="The email you sign in to Voice Logica with. Leave empty when it is the same as your Odoo email.",
     )
 
     @property
@@ -29,7 +29,7 @@ class ResUsers(models.Model):
         params = self.env["ir.config_parameter"].sudo()
         key = params.get_param("voicelogica.api_key")
         if not key:
-            raise UserError(_("VoiceLogica is not connected yet. An administrator adds the API key in Settings."))
+            raise UserError(_("Voice Logica is not connected yet. An administrator adds the API key in Settings."))
         base_url = params.get_param("voicelogica.api_url") or DEFAULT_API_URL
         try:
             response = requests.request(
@@ -40,7 +40,7 @@ class ResUsers(models.Model):
                 timeout=TIMEOUT_SECONDS,
             )
         except requests.RequestException:
-            raise UserError(_("VoiceLogica could not be reached. Try again in a moment.")) from None
+            raise UserError(_("Voice Logica could not be reached. Try again in a moment.")) from None
         try:
             body = response.json()
         except ValueError:
@@ -48,8 +48,8 @@ class ResUsers(models.Model):
         if not response.ok:
             reason = isinstance(body, dict) and (body.get("reason") or body.get("error"))
             if response.status_code in (401, 403) and not reason:
-                reason = _("VoiceLogica did not accept the API key.")
-            raise UserError(reason or _("VoiceLogica answered with error %s.", response.status_code))
+                reason = _("Voice Logica did not accept the API key.")
+            raise UserError(reason or _("Voice Logica answered with error %s.", response.status_code))
         return body
 
     @api.model
@@ -60,14 +60,14 @@ class ResUsers(models.Model):
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "message": _("Connected to VoiceLogica company %s.", company.get("name") or ""),
+                "message": _("Connected to Voice Logica company %s.", company.get("name") or ""),
             },
         }
 
     @api.model
     def voicelogica_click_to_call(self, number, res_model=False, res_id=False):
-        """Called by the phone field's VoiceLogica button. Places the call for the current user, the way
-        their VoiceLogica profile says: their phones ring first, or an AI assistant calls and puts them through."""
+        """Called by the phone field's Voice Logica button. Places the call for the current user, the way
+        their Voice Logica profile says: their phones ring first, or an AI assistant calls and puts them through."""
         email = self.env.user.voicelogica_email or self.env.user.email or self.env.user.login
         payload = {"destinationNumber": number, "userEmail": (email or "").strip().lower()}
         if res_model and res_id:
@@ -78,4 +78,4 @@ class ResUsers(models.Model):
         result = self._voicelogica_request("POST", "/phones/calls/click-to-call", payload)
         if result.get("method") == "ring_me":
             return _("Your phone is ringing. Pick up to be connected to %s.", number)
-        return _("Your VoiceLogica assistant is calling %s and will put them through to you.", number)
+        return _("Your Voice Logica assistant is calling %s and will put them through to you.", number)

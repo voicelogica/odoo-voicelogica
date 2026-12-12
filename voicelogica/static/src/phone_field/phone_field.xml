@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="voicelogica.CallButton">
         <a href="#" class="o_voicelogica_call ms-3 d-inline-flex align-items-center text-nowrap" t-att-title="title" t-on-click.prevent="onClick">
-            <i class="fa fa-phone" role="img" aria-hidden="true"/><small class="fw-bold ms-1">VoiceLogica</small>
+            <i class="fa fa-phone" role="img" aria-hidden="true"/><small class="fw-bold ms-1">Voice Logica</small>
         </a>
     </t>
 

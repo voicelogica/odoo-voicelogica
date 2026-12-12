@@ -6,9 +6,9 @@ DEFAULT_API_URL = "https://api.voicelogica.ai"
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    voicelogica_api_key = fields.Char(string="VoiceLogica API key", config_parameter="voicelogica.api_key")
+    voicelogica_api_key = fields.Char(string="Voice Logica API key", config_parameter="voicelogica.api_key")
     voicelogica_api_url = fields.Char(
-        string="VoiceLogica server",
+        string="Voice Logica server",
         config_parameter="voicelogica.api_url",
         default=DEFAULT_API_URL,
     )

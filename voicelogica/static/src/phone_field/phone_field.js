@@ -4,7 +4,7 @@ import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { PhoneField } from "@web/views/fields/phone/phone_field";
 
-/** "Call" next to every phone number: places the call through VoiceLogica, the way the user's profile says. */
+/** "Call" next to every phone number: places the call through Voice Logica, the way the user's profile says. */
 export class VoiceLogicaCallButton extends Component {
     static template = "voicelogica.CallButton";
     static props = ["*"];
@@ -12,7 +12,7 @@ export class VoiceLogicaCallButton extends Component {
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
-        this.title = _t("Call with VoiceLogica");
+        this.title = _t("Call with Voice Logica");
     }
 
     get number() {

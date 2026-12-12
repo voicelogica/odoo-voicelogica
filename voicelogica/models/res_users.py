@@ -29,7 +29,7 @@ class ResUsers(models.Model):
         params = self.env["ir.config_parameter"].sudo()
         key = params.get_param("voicelogica.api_key")
         if not key:
-            raise UserError(_("Voice Logica is not connected yet. An administrator adds the API key in Settings."))
+            raise UserError(_("Voice Logica is not connected yet. An administrator presses Connect to Voice Logica in Settings."))
         base_url = params.get_param("voicelogica.api_url") or DEFAULT_API_URL
         try:
             response = requests.request(
@@ -54,13 +54,16 @@ class ResUsers(models.Model):
 
     @api.model
     def voicelogica_test(self):
-        company = self._voicelogica_request("GET", "/users/me").get("defaultCompany") or {}
+        """Settings «Test connection»: which Voice Logica company the key belongs to (GET /app-connect/me)."""
+        company = self._voicelogica_request("GET", "/app-connect/me").get("companyName") or ""
+        self.env["ir.config_parameter"].sudo().set_param("voicelogica.company_name", company)
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "message": _("Connected to Voice Logica company %s.", company.get("name") or ""),
+                "message": _("Connected to Voice Logica company %s.", company),
+                "next": {"type": "ir.actions.client", "tag": "soft_reload"},
             },
         }
 
